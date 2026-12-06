@@ -30,9 +30,34 @@ public class Step3EdgeCasesAndCoverageTest {
     @DisplayName("Negative side lengths are converted to absolute positive values")
     void testNegativeSideInputs(int a, int b, int c) {
         Triangle tri = new Triangle(a, b, c);
-        assertTrue(tri.getSideA() > 0, "Side A must be strictly positive");
-        assertTrue(tri.getSideB() > 0, "Side B must be strictly positive");
-        assertTrue(tri.getSideC() > 0, "Side C must be strictly positive");
+        assertEquals(Math.abs(a), tri.getSideA());
+        assertEquals(Math.abs(b), tri.getSideB());
+        assertEquals(Math.abs(c), tri.getSideC());
+    }
+
+    @Test
+    @DisplayName("Negative constructor input is normalized before classification")
+    void testNegativeConstructorClassification() {
+        Triangle tri = new Triangle(-10, 10, 10);
+
+        assertEquals(10, tri.getSideA());
+        assertEquals(10, tri.getSideB());
+        assertEquals(10, tri.getSideC());
+        assertTrue(tri.isEquilateral());
+        assertFalse(tri.isIsosceles());
+        assertFalse(tri.isScalene());
+    }
+
+    @Test
+    @DisplayName("setSides(a, b, c) converts negative values to their absolute values")
+    void testSetThreeSidesWithNegativeValues() {
+        Triangle tri = new Triangle();
+        tri.setSides(-10, 10, 10);
+
+        assertEquals(10, tri.getSideA());
+        assertEquals(10, tri.getSideB());
+        assertEquals(10, tri.getSideC());
+        assertTrue(tri.isEquilateral());
     }
 
     @Test
